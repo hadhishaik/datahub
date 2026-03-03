@@ -1,0 +1,25 @@
+import { Router } from 'express';
+import { getUsers, createUser, updateUser, deleteUser } from '../controllers/userController';
+import { getEmergencyRequests, approveEmergencyRequest, rejectEmergencyRequest } from '../controllers/emergencyController';
+import { uploadFile, getFiles, deleteFile } from '../controllers/fileController';
+import { authenticate } from '../middleware/authMiddleware';
+
+const router = Router();
+
+// User routes
+router.get('/users', authenticate, getUsers);
+router.post('/users', authenticate, createUser);
+router.put('/users/:id', authenticate, updateUser);
+router.delete('/users/:id', authenticate, deleteUser);
+
+// Emergency request routes
+router.get('/emergencies', authenticate, getEmergencyRequests);
+router.post('/emergencies/:id/approve', authenticate, approveEmergencyRequest);
+router.post('/emergencies/:id/reject', authenticate, rejectEmergencyRequest);
+
+// File management routes
+router.post('/files/upload', authenticate, uploadFile);
+router.get('/files', authenticate, getFiles);
+router.delete('/files/:id', authenticate, deleteFile);
+
+export default router;

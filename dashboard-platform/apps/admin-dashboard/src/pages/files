@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react';
+import { fetchFiles, deleteFile } from '../../services/fileService';
+import FileList from '../../components/widgets/FileList';
+import FileUpload from '../../components/forms/FileUpload';
+import './styles.css';
+
+const FilesPage = () => {
+    const [files, setFiles] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const loadFiles = async () => {
+            try {
+                const fetchedFiles = await fetchFiles();
+                setFiles(fetchedFiles);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadFiles();
+    }, []);
+
+    const handleDelete = async (fileId) => {
+        try {
+            await deleteFile(fileId);
+            setFiles(files.filter(file => file.id !== fileId));
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    if (loading) return <div>Loading files...</div>;
+    if (error) return <div>Error: {error}</div>;
+
+    return (
+        <div className="files-page">
+            <h1>File Management</h1>
+            <FileUpload onFileUploaded={loadFiles} />
+            <FileList files={files} onDelete={handleDelete} />
+        </div>
+    );
+};
+
+export default FilesPage;

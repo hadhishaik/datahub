@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  admin-dashboard:
+    build:
+      context: ../apps/admin-dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api
+
+  user-dashboard:
+    build:
+      context: ../apps/user-dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api
+
+  nominee-dashboard:
+    build:
+      context: ../apps/nominee-dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ../services/api
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+
+  auth-service:
+    build:
+      context: ../services/auth-service
+      dockerfile: Dockerfile
+    ports:
+      - "4001:4000"
+    environment:
+      - NODE_ENV=production
+
+  file-service:
+    build:
+      context: ../services/file-service
+      dockerfile: Dockerfile
+    ports:
+      - "4002:4000"
+    environment:
+      - NODE_ENV=production
+
+  monitoring-service:
+    build:
+      context: ../services/monitoring-service
+      dockerfile: Dockerfile
+    ports:
+      - "4003:4000"
+    environment:
+      - NODE_ENV=production
+
+networks:
+  default:
+    driver: bridge

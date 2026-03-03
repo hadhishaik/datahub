@@ -1,0 +1,43 @@
+import React from 'react';
+import { useEffect, useState } from 'react';
+import { fetchPendingFiles, fetchEmergencyRequests } from '../../services/api';
+
+const Overview = () => {
+    const [pendingFiles, setPendingFiles] = useState([]);
+    const [emergencyRequests, setEmergencyRequests] = useState([]);
+
+    useEffect(() => {
+        const loadData = async () => {
+            const files = await fetchPendingFiles();
+            const requests = await fetchEmergencyRequests();
+            setPendingFiles(files);
+            setEmergencyRequests(requests);
+        };
+
+        loadData();
+    }, []);
+
+    return (
+        <div className="overview-container">
+            <h1>Nominee Dashboard Overview</h1>
+            <section className="pending-files">
+                <h2>Pending Files</h2>
+                <ul>
+                    {pendingFiles.map(file => (
+                        <li key={file.id}>{file.name}</li>
+                    ))}
+                </ul>
+            </section>
+            <section className="emergency-requests">
+                <h2>Emergency Requests</h2>
+                <ul>
+                    {emergencyRequests.map(request => (
+                        <li key={request.id}>{request.description}</li>
+                    ))}
+                </ul>
+            </section>
+        </div>
+    );
+};
+
+export default Overview;

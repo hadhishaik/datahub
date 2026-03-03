@@ -1,0 +1,52 @@
+import React from 'react';
+
+const UserForm = () => {
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        // Handle form submission logic
+    };
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <div>
+                <label htmlFor="username">Username:</label>
+                <input type="text" id="username" name="username" required />
+            </div>
+            <div>
+                <label htmlFor="email">Email:</label>
+                <input type="email" id="email" name="email" required />
+            </div>
+            <div>
+                <label htmlFor="role">Role:</label>
+                <select id="role" name="role" required>
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
+                </select>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    );
+};
+
+const EmergencyRequestForm = () => {
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        // Handle emergency request submission logic
+    };
+
+    return (
+        <form onSubmit={handleSubmit}>
+            <div>
+                <label htmlFor="requestType">Request Type:</label>
+                <input type="text" id="requestType" name="requestType" required />
+            </div>
+            <div>
+                <label htmlFor="description">Description:</label>
+                <textarea id="description" name="description" required></textarea>
+            </div>
+            <button type="submit">Submit Emergency Request</button>
+        </form>
+    );
+};
+
+export { UserForm, EmergencyRequestForm };

@@ -1,0 +1,11 @@
+packages:
+  - apps/admin-dashboard
+  - apps/user-dashboard
+  - apps/nominee-dashboard
+  - services/api
+  - services/auth-service
+  - services/file-service
+  - services/monitoring-service
+  - libs/ui
+  - libs/types
+  - libs/utils

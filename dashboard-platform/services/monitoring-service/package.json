@@ -1,0 +1,38 @@
+{
+  "name": "monitoring-service",
+  "version": "1.0.0",
+  "description": "Service for monitoring system health and performance.",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "axios": "^0.21.1",
+    "nodemailer": "^6.4.11"
+  },
+  "devDependencies": {
+    "typescript": "^4.4.4",
+    "ts-node": "^10.4.0",
+    "jest": "^27.0.6",
+    "@types/jest": "^27.0.2",
+    "@types/express": "^4.17.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-repo/monitoring-service.git"
+  },
+  "keywords": [
+    "monitoring",
+    "service",
+    "health",
+    "performance"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/your-repo/monitoring-service/issues"
+  },
+  "homepage": "https://github.com/your-repo/monitoring-service#readme"
+}

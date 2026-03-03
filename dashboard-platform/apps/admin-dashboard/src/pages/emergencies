@@ -1,0 +1,64 @@
+import React, { useEffect, useState } from 'react';
+import { fetchEmergencies, approveEmergency, rejectEmergency } from '../../services/emergencyService';
+import EmergencyCard from '../../components/widgets/EmergencyCard';
+import './emergencies.css';
+
+const EmergenciesPage = () => {
+    const [emergencies, setEmergencies] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const loadEmergencies = async () => {
+            try {
+                const data = await fetchEmergencies();
+                setEmergencies(data);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadEmergencies();
+    }, []);
+
+    const handleApprove = async (id) => {
+        try {
+            await approveEmergency(id);
+            setEmergencies(emergencies.filter(emergency => emergency.id !== id));
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    const handleReject = async (id) => {
+        try {
+            await rejectEmergency(id);
+            setEmergencies(emergencies.filter(emergency => emergency.id !== id));
+        } catch (err) {
+            setError(err.message);
+        }
+    };
+
+    if (loading) return <div>Loading emergencies...</div>;
+    if (error) return <div>Error: {error}</div>;
+
+    return (
+        <div className="emergencies-page">
+            <h1>Emergency Requests</h1>
+            <div className="emergency-list">
+                {emergencies.map(emergency => (
+                    <EmergencyCard
+                        key={emergency.id}
+                        emergency={emergency}
+                        onApprove={() => handleApprove(emergency.id)}
+                        onReject={() => handleReject(emergency.id)}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+};
+
+export default EmergenciesPage;

@@ -1,0 +1,50 @@
+import React, { useEffect, useState } from 'react';
+import { fetchAssignedRequests } from '../../services/api'; // Adjust the import based on your API service structure
+import RequestCard from '../../components/RequestCard'; // Assuming you have a RequestCard component for displaying requests
+import './AssignedRequests.css'; // Assuming you have a CSS file for styling
+
+const AssignedRequests = () => {
+    const [requests, setRequests] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const loadRequests = async () => {
+            try {
+                const data = await fetchAssignedRequests();
+                setRequests(data);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadRequests();
+    }, []);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    if (error) {
+        return <div>Error: {error}</div>;
+    }
+
+    return (
+        <div className="assigned-requests">
+            <h1>Assigned Emergency Requests</h1>
+            {requests.length === 0 ? (
+                <p>No assigned requests found.</p>
+            ) : (
+                <div className="request-list">
+                    {requests.map(request => (
+                        <RequestCard key={request.id} request={request} />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default AssignedRequests;

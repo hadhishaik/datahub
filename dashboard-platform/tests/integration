@@ -1,0 +1,51 @@
+# Integration Tests for Dashboard Platform
+
+import { describe, it, expect } from 'jest';
+import request from 'supertest';
+import app from '../../services/api/src/index'; // Adjust the path as necessary
+
+describe('Integration Tests for Dashboard Platform', () => {
+  
+  describe('Admin Dashboard', () => {
+    it('should fetch all users', async () => {
+      const response = await request(app).get('/api/admin/users');
+      expect(response.status).toBe(200);
+      expect(Array.isArray(response.body)).toBe(true);
+    });
+
+    it('should approve an emergency request', async () => {
+      const response = await request(app).post('/api/admin/emergencies/approve').send({ requestId: '12345' });
+      expect(response.status).toBe(200);
+      expect(response.body.message).toBe('Emergency request approved');
+    });
+  });
+
+  describe('User Dashboard', () => {
+    it('should submit an emergency request', async () => {
+      const response = await request(app).post('/api/user/emergencies').send({ description: 'Need help!' });
+      expect(response.status).toBe(201);
+      expect(response.body.message).toBe('Emergency request submitted');
+    });
+
+    it('should fetch user files', async () => {
+      const response = await request(app).get('/api/user/files');
+      expect(response.status).toBe(200);
+      expect(Array.isArray(response.body)).toBe(true);
+    });
+  });
+
+  describe('Nominee Dashboard', () => {
+    it('should fetch assigned requests', async () => {
+      const response = await request(app).get('/api/nominee/assigned-requests');
+      expect(response.status).toBe(200);
+      expect(Array.isArray(response.body)).toBe(true);
+    });
+
+    it('should update nominee profile', async () => {
+      const response = await request(app).put('/api/nominee/profile').send({ name: 'John Doe' });
+      expect(response.status).toBe(200);
+      expect(response.body.message).toBe('Profile updated successfully');
+    });
+  });
+
+});

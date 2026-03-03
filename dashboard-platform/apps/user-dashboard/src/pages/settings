@@ -1,0 +1,84 @@
+import React, { useState } from 'react';
+import { updateUserSettings } from '../../services/userService';
+import './Settings.css';
+
+const Settings = () => {
+    const [settings, setSettings] = useState({
+        username: '',
+        email: '',
+        password: '',
+        notifications: true,
+    });
+
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setSettings({
+            ...settings,
+            [name]: type === 'checkbox' ? checked : value,
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            await updateUserSettings(settings);
+            alert('Settings updated successfully!');
+        } catch (error) {
+            alert('Error updating settings. Please try again.');
+        }
+    };
+
+    return (
+        <div className="settings-container">
+            <h2>Account Settings</h2>
+            <form onSubmit={handleSubmit}>
+                <div className="form-group">
+                    <label htmlFor="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        value={settings.username}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={settings.email}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        value={settings.password}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+                <div className="form-group">
+                    <label htmlFor="notifications">Enable Notifications</label>
+                    <input
+                        type="checkbox"
+                        id="notifications"
+                        name="notifications"
+                        checked={settings.notifications}
+                        onChange={handleChange}
+                    />
+                </div>
+                <button type="submit">Save Changes</button>
+            </form>
+        </div>
+    );
+};
+
+export default Settings;

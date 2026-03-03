@@ -1,0 +1,42 @@
+import React, { useEffect, useState } from 'react';
+import { fetchMonitoringData } from '../../services/monitoringService';
+import MonitoringWidget from '../../components/widgets/MonitoringWidget';
+import './styles.css';
+
+const MonitoringPage = () => {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const getMonitoringData = async () => {
+            try {
+                const result = await fetchMonitoringData();
+                setData(result);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        getMonitoringData();
+    }, []);
+
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+
+    if (error) {
+        return <div>Error: {error}</div>;
+    }
+
+    return (
+        <div className="monitoring-page">
+            <h1>System Monitoring</h1>
+            <MonitoringWidget data={data} />
+        </div>
+    );
+};
+
+export default MonitoringPage;

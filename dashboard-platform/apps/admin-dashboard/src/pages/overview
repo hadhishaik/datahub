@@ -1,0 +1,39 @@
+import React from 'react';
+import { useEffect, useState } from 'react';
+import { fetchOverviewData } from '../../services/api';
+import OverviewCard from '../../components/widgets/OverviewCard';
+import './styles.css';
+
+const OverviewPage = () => {
+    const [overviewData, setOverviewData] = useState({
+        totalUsers: 0,
+        activeUsers: 0,
+        systemAlerts: 0,
+    });
+
+    useEffect(() => {
+        const getData = async () => {
+            try {
+                const data = await fetchOverviewData();
+                setOverviewData(data);
+            } catch (error) {
+                console.error('Error fetching overview data:', error);
+            }
+        };
+
+        getData();
+    }, []);
+
+    return (
+        <div className="overview-container">
+            <h1>System Overview</h1>
+            <div className="overview-cards">
+                <OverviewCard title="Total Users" value={overviewData.totalUsers} />
+                <OverviewCard title="Active Users" value={overviewData.activeUsers} />
+                <OverviewCard title="System Alerts" value={overviewData.systemAlerts} />
+            </div>
+        </div>
+    );
+};
+
+export default OverviewPage;
